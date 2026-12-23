@@ -316,7 +316,7 @@ form input:focus,form textarea:focus{outline:2px solid var(--orange);border-colo
   <div class="drawer-foot" id="drawerFoot" hidden>
     <button class="copy-btn" id="copyOrder">Copy order text</button>
     <a class="order-btn" href="https://m.me/samagrika.shop" target="_blank" rel="noopener" id="messengerBtn">Order via Messenger</a>
-    <p class="note" style="text-align:center">Copy the order first, then paste it in Messenger.</p>
+    <p class="note" style="text-align:center">বাটনে চাপ দিলে অর্ডার কপি হয়ে Messenger খুলবে। ওখানে পেস্ট করে পাঠিয়ে দিন।</p>
   </div>
 </aside>
 <div class="lightbox" id="lightbox" aria-hidden="true"><button class="close" id="closeLightbox" aria-label="Close">✕</button><img id="lightboxImg" alt=""><div class="cap" id="lightboxCap"></div></div>
@@ -578,7 +578,7 @@ function orderText(){
 }
 function copyOrder(){
   var text = orderText();
-  function done(){ toast("Order copied — paste it in Messenger"); }
+  function done(){ toast("অর্ডার কপি হয়েছে — Messenger-এ পেস্ট করে পাঠান"); }
   function fallback(){
     var ta = document.createElement("textarea");
     ta.value = text; ta.style.position="fixed"; ta.style.opacity="0";
@@ -592,7 +592,11 @@ function copyOrder(){
   } else fallback();
 }
 document.getElementById("copyOrder").addEventListener("click", copyOrder);
-document.getElementById("messengerBtn").addEventListener("click", copyOrder);
+document.getElementById("messengerBtn").addEventListener("click", function(e){
+  e.preventDefault();
+  copyOrder();
+  setTimeout(function(){ window.open("https://m.me/samagrika.shop","_blank"); }, 900);
+});
 
 var drawer = document.getElementById("drawer"), overlay = document.getElementById("overlay");
 function openDrawer(){ drawer.classList.add("open"); overlay.classList.add("open"); drawer.setAttribute("aria-hidden","false"); }
